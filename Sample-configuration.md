@@ -1,5 +1,5 @@
 ```
-# SRA Config file example.
+# Config file example.
 # DO NOT CHANGE THE STRUCTURE OR THE INDENTATION OF THIS DOCUMENT.
 # All automations are in monitor mode (dry_run: true) enable the one you want.
 # Replace YOUR-ORGANIZATION-ID and YOUR-FOLDER-ID with the values used in the terraform script.
@@ -29,26 +29,12 @@ spec:
           properties:
             # If dry_run: true, runs in monitor mode where changes are only logged and not performed.
             dry_run: true
-            # Bad Ip specific comfiguration.
+            # Bad IP specific configuration.
             # THIS PART IS OPTIONAL
             gce_create_snapshot:
-              # A project and zone can be configured so that the snapshot,
-              # created in the project where the GCE instance exist, can copied to another project.
-              # the service account used in SRA must be granted manually
-              # the role "Compute Admin" in this project.
-              # if you are using turbinia this must be the
-              # project where turbinia is installed.
               target_snapshot_project_id: target-projectid
               target_snapshot_zone: us-central1-a
-              # uncomment only if you are using turbinia https://github.com/google/turbinia
-              #output:
-              #  - turbinia
-              #turbinia:
-              #  project_id: turbinia-project
-              #  topic: turbinia-topic
-              #  zone: us-central1-a
       anomalous_iam:
-        # THIS AUTOMATION WORKS ONLY ON PROJECTS
         - action: iam_revoke
           target:
             - organizations/YOUR-ORGANIZATION-ID/folders/YOUR-FOLDER-ID/*
@@ -56,13 +42,10 @@ spec:
             - organizations/YOUR-ORGANIZATION-ID/folders/YOUR-FOLDER-ID/projects/YOUR-PROJECT-TO-EXCLUDE
           properties:
             dry_run: true
-            # IAM Anomalous Grant specific comfiguration
             anomalous_iam:
-              # list of allowed domains
               allow_domains:
                 - google.com
       ssh_brute_force:
-        # Will act upon the firewall configuration
         - action: remediate_firewall
           target:
             - organizations/YOUR-ORGANIZATION-ID/folders/YOUR-FOLDER-ID/*
@@ -70,22 +53,9 @@ spec:
             - organizations/YOUR-ORGANIZATION-ID/folders/YOUR-FOLDER-ID/projects/YOUR-PROJECT-TO-EXCLUDE
           properties:
             dry_run: true
-            # SSH Brute Force specific comfiguration
             open_firewall:
-              # must be one of `disable`, `delete`, `block_ssh` or `update_source_range`
-              # `disable` Will disable the firewall, it means it will not delete the firewall but the firewall rule will not be enforced on the network.
-              # `delete` will delete the firewall rule.
-              # `block_ssh` will block SSH connections from the ofending IPs
-              # `update_source_range` will use the `source_ranges` to update the source ranges used in the firewall.
-              remediation_action: block_ssh
-              # If the `remediation_action` is `update_source_range` the list of IP ranges in CIDR notation to replace the current `0.0.0.0/0` range.
-              # uncomment if you are using update_source_range
-              #source_ranges:
-              #  - 10.128.0.0/9
-    # Security Health Analytics findings
-    # https://cloud.google.com/security-command-center/docs/how-to-use-security-health-analytics
-    # See https://cloud.google.com/security-command-center/docs/how-to-remediate-security-health-analytics-findings
-    # and automations.md to get details on the types of findings and the remediation actions
+              - disable
+    # Security Health Analytics
     sha:
       public_bucket_acl:
         - action: close_bucket
@@ -143,17 +113,8 @@ spec:
             - organizations/YOUR-ORGANIZATION-ID/folders/YOUR-FOLDER-ID/projects/YOUR-PROJECT-TO-EXCLUDE
           properties:
             dry_run: true
-            # Open_firewall specific comfiguration
             open_firewall:
-              # must be one of `disable`, `delete` or `update_source_range`
-              # `disable` Will disable the firewall, it means it will not delete the firewall but the firewall rule will not be enforced on the network.
-              # `delete` Will delete the firewall rule.
-              # `update_source_range` will use the `source_ranges` to update the source ranges used in the firewall.
-              remediation_action: disable
-              # If the `remediation_action` is `update_source_range` the list of IP ranges in CIDR notation to replace the current `0.0.0.0/0` range.
-              # uncomment if you are using update_source_range
-              #source_ranges:
-              #  - 10.128.0.0/9
+              - disable
       bigquery_public_dataset:
         - action: close_public_dataset
           target:

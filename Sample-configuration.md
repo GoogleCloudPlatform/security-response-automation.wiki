@@ -108,8 +108,8 @@ spec:
             - organizations/YOUR-ORGANIZATION-ID/folders/YOUR-FOLDER-ID/projects/YOUR-PROJECT-TO-EXCLUDE
           properties:
             dry_run: true
-            remediation_action:
-              - disable
+            open_firewall:
+              remediation_action: disable
       bigquery_public_dataset:
         - action: close_public_dataset
           target:

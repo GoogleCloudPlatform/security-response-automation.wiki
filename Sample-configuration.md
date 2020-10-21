@@ -1,19 +1,14 @@
 ```
 # Config file example.
-# DO NOT CHANGE THE STRUCTURE OR THE INDENTATION OF THIS DOCUMENT.
-# All automations are in monitor mode (dry_run: true) enable the one you want.
-# Replace YOUR-ORGANIZATION-ID and YOUR-FOLDER-ID with the values used in the terraform script.
-# The excludes section:
-#          excludes:
-#            - organizations/YOUR-ORGANIZATION-ID/folders/YOUR-FOLDER-ID/projects/YOUR-PROJECT-TO-EXCLUDE
-# It can be removed if all the projects inside the folder are to be affected by SRA.
+# All automations are currently in monitor mode by default (dry_run: true), change to "dry_run: false" to enable the action.
+# Replace YOUR-ORGANIZATION-ID and YOUR-FOLDER-ID with the values used in the Terraform initialization script.
 apiVersion: security-response-automation.cloud.google.com/v1alpha1
 kind: Remediation
 metadata:
   name: router
 spec:
   parameters:
-    # Event threat detection findings.
+    # Event Threat Detection findings.
     # https://cloud.google.com/security-command-center/docs/how-to-use-event-threat-detection
     etd:
       bad_ip:
@@ -53,7 +48,7 @@ spec:
             - organizations/YOUR-ORGANIZATION-ID/folders/YOUR-FOLDER-ID/projects/YOUR-PROJECT-TO-EXCLUDE
           properties:
             dry_run: true
-            open_firewall:
+            action:
               - disable
     # Security Health Analytics
     sha:
@@ -113,7 +108,7 @@ spec:
             - organizations/YOUR-ORGANIZATION-ID/folders/YOUR-FOLDER-ID/projects/YOUR-PROJECT-TO-EXCLUDE
           properties:
             dry_run: true
-            open_firewall:
+            remediation_action:
               - disable
       bigquery_public_dataset:
         - action: close_public_dataset
